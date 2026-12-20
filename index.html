@@ -127,6 +127,24 @@ footer a{text-decoration:none;margin-right:1.2rem}
 .form-c .ph{height:260px;overflow:hidden}
 .form-c .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .form-c .txt{padding:2rem 2.2rem 2.4rem}
+/* galería de trabajos */
+.galeria-sec{overflow:hidden;padding-bottom:4rem}
+.galeria{display:flex;gap:1.4rem;margin-top:2.6rem;width:max-content}
+.galeria figure{width:clamp(230px,24vw,330px);aspect-ratio:4/5;position:relative;overflow:hidden;box-shadow:0 25px 55px rgba(110,70,30,.18);border:6px solid #fffaf4;flex:none}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.galeria figure:hover img{transform:scale(1.07)}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;background:linear-gradient(transparent,rgba(43,33,27,.7));color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.25rem}
+/* tratamientos */
+.trat{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
+.trat-foto{aspect-ratio:1;overflow:hidden;border-radius:50% 50% 2px 2px;box-shadow:0 40px 90px rgba(110,70,30,.2)}
+.trat-foto img{width:100%;height:100%;object-fit:cover}
+.trat-lista{list-style:none;margin-top:1.6rem;display:grid;gap:.2rem}
+.trat-lista li{padding:.75rem 0 .75rem 1.8rem;border-bottom:1px solid var(--linea);position:relative;color:var(--crema2);font-size:.95rem}
+.trat-lista li::before{content:"✦";position:absolute;left:0;top:.75rem;color:var(--oro)}
+.trat-lista strong{color:var(--crema);font-weight:500}
+/* Ana con dos fotos */
+.ana-fotos{position:relative;padding:0 2.5rem 2.5rem 0}
+.ana-mini{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:1;object-fit:cover;border:7px solid #fffaf4;box-shadow:0 25px 60px rgba(110,70,30,.25);transform:rotate(4deg)}
 .revela{opacity:0;transform:translateY(40px)}
 @media (max-width:860px){
   nav{display:none}
@@ -137,6 +155,10 @@ footer a{text-decoration:none;margin-right:1.2rem}
   .tarjeta-g{transform:none}
   .hitos{grid-template-columns:1fr 1fr 1fr}
   .pasos{grid-template-columns:1fr}
+  .trat{grid-template-columns:1fr;gap:2.4rem}
+  .galeria-sec{overflow:visible}
+  .galeria{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-1.2rem;padding-right:1.2rem;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
+  .galeria figure{width:72vw;scroll-snap-align:start}
   .tira{gap:.5rem}.tira figure{border-width:4px}
   .escenario{height:380px}
   .anillo{width:260px;height:240px;margin:-120px 0 0 -130px}
@@ -154,7 +176,7 @@ footer a{text-decoration:none;margin-right:1.2rem}
 
 <header>
   <div class="logo">Parrón <b>·</b> Estilistas</div>
-  <nav><a href="#servicios">Servicios</a><a href="#ana">Ana</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#ana">Ana</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
   <a class="btn btn-oro" href="#reservar" style="min-height:40px;padding:.6rem 1.1rem">Reservar</a>
 </header>
 
@@ -171,16 +193,16 @@ footer a{text-decoration:none;margin-right:1.2rem}
 </section>
 
 <section id="oficio" class="oficio" aria-label="El oficio">
-  <div class="eti revela">El oficio</div>
-  <h2 class="revela">Herramientas de salón,<br><em class="serif" style="color:var(--oro2)">manos de experta</em></h2>
-  <p class="lead revela" style="margin:0 auto">Tijera para el corte a medida, aire para el acabado. Así es una visita al salón, de principio a fin.</p>
+  <div class="eti revela">El salón</div>
+  <h2 class="revela">Un espacio para desconectar<br><em class="serif" style="color:var(--oro2)">y conectar contigo</em></h2>
+  <p class="lead revela" style="margin:0 auto">Un equipo que te asesora para conseguir ese look con el que siempre has soñado. Los ingredientes: pasión, confianza, compromiso y mucho amor. Así es una visita, de principio a fin.</p>
   <div class="pasos">
     <div class="paso"><span class="num">01</span><h3>Diagnóstico</h3><p>Miramos tu cabello, su historia y lo que quieres. Si hace falta, mecha test antes de empezar.</p></div>
     <div class="paso"><span class="num">02</span><h3>Diseño a medida</h3><p>Elegimos técnica y tono para tu cara y tu estilo de vida: que crezca bonito y sea fácil de llevar.</p></div>
     <div class="paso"><span class="num">03</span><h3>Corte y acabado</h3><p>Tijera, matiz y peinado final. Te vas con el resultado y con las pautas para mantenerlo en casa.</p></div>
   </div>
   <div class="tira">
-    <figure><img src="img/ana-trabajando.jpg" alt="Ana aplicando color con papel de aluminio en el salón" loading="lazy"></figure>
+    <figure><img src="img/coleta.jpg" alt="Coleta de evento con ondas" loading="lazy"></figure>
     <figure><img src="img/ondas.jpg" alt="Melena con balayage rubio y ondas" loading="lazy"></figure>
     <figure><img src="img/brown.jpg" alt="Melena castaña con reflejos en tonos fríos" loading="lazy"></figure>
     <figure><img src="img/evento.jpg" alt="Recogido bajo con accesorio dorado" loading="lazy"></figure>
@@ -221,22 +243,58 @@ footer a{text-decoration:none;margin-right:1.2rem}
     <article class="serv revela"><div class="ph"><img src="img/recogido.jpg" alt="Recogido de evento con trenza" loading="lazy"></div><div class="txt"><span class="num">04</span><h3>Peinados de evento</h3><p>Bodas y comuniones. Recogidos y ondas pensados para durar todo el día.</p><span class="precio">Precio desde · a confirmar</span></div></article>
   </div>
   <div class="carta revela">
-    <div><span>Coloración: tinte, mechas y reflejos</span><span>A confirmar</span></div>
-    <div><span>Recuperación e hidratación capilar</span><span>A confirmar</span></div>
-    <div><span>Corte y peinado</span><span>A confirmar</span></div>
-    <div><span>Asesoramiento personalizado</span><span>A confirmar</span></div>
-    <div><span>Balayage Air Touch</span><span>A confirmar</span></div>
-    <div><span>Full blond</span><span>A confirmar</span></div>
+    <div><span>Mechas, puntos de luz, balayage y reflejos</span><span>A confirmar</span></div>
+    <div><span>Tinte y tinte sin amoníaco</span><span>A confirmar</span></div>
+    <div><span>Glossy y matizadores</span><span>A confirmar</span></div>
+    <div><span>Decoloración y color fantasía</span><span>A confirmar</span></div>
+    <div><span>Alisado de keratina sin formol</span><span>A confirmar</span></div>
+    <div><span>Ondas surferas sin oxigenada ni amoníaco</span><span>A confirmar</span></div>
+    <div><span>Moldeador sin oxigenada ni amoníaco</span><span>A confirmar</span></div>
+    <div><span>Corte y cambio de imagen</span><span>A confirmar</span></div>
+    <div><span>Peinados: novias, comuniones, madrinas y eventos</span><span>A confirmar</span></div>
+  </div>
+</section>
+
+<section id="trabajos" class="galeria-sec" aria-label="Trabajos del salón">
+  <div class="eti revela">Trabajos reales del salón</div>
+  <h2 class="revela">Hechos aquí, <em class="serif" style="color:var(--oro2)">en El Parador</em></h2>
+  <div class="galeria" id="galeria">
+    <figure><img src="img/ondas.jpg" alt="Balayage rubio con ondas" loading="lazy"><figcaption>Balayage con ondas</figcaption></figure>
+    <figure><img src="img/color.jpg" alt="Color rojo intenso" loading="lazy"><figcaption>Color rojo</figcaption></figure>
+    <figure><img src="img/alisado.jpg" alt="Rubio platino liso" loading="lazy"><figcaption>Full blond</figcaption></figure>
+    <figure><img src="img/brown.jpg" alt="Castaño con reflejos fríos" loading="lazy"><figcaption>Glam Brown</figcaption></figure>
+    <figure><img src="img/recogido.jpg" alt="Recogido con trenza" loading="lazy"><figcaption>Recogido</figcaption></figure>
+    <figure><img src="img/coleta.jpg" alt="Coleta de evento con ondas" loading="lazy"><figcaption>Peinado de evento</figcaption></figure>
+    <figure><img src="img/evento.jpg" alt="Moño bajo con accesorio dorado" loading="lazy"><figcaption>Novias y madrinas</figcaption></figure>
+    <figure><img src="img/balayage.jpg" alt="Balayage miel" loading="lazy"><figcaption>Balayage miel</figcaption></figure>
+  </div>
+</section>
+
+<section id="tratamientos" class="trat">
+  <div class="trat-foto revela"><img src="img/lavado.jpg" alt="Tratamiento capilar en el lavacabezas" loading="lazy"></div>
+  <div>
+    <div class="eti revela">Tratamientos naturales</div>
+    <h2 class="revela">Cuidar el cabello <em class="serif" style="color:var(--oro2)">sin química</em></h2>
+    <p class="lead revela">Según tu diagnóstico capilar te recomendamos el tratamiento que necesita tu cabello, para que luzca fresco, joven y luminoso.</p>
+    <ul class="trat-lista revela">
+      <li><strong>Peeling capilar</strong> con mascarilla</li>
+      <li><strong>Filler anti-age</strong> con extracto orgánico de trufa: rellena y quita el encrespamiento</li>
+      <li><strong>Anticaída</strong> con células de bayas de uva</li>
+      <li><strong>Purificante</strong> de arcilla verde y árbol de té: seborrea, descamación y caspa</li>
+      <li><strong>Lisos y sedosos</strong> con extracto orgánico de almendras</li>
+      <li><strong>Rizos</strong> con extracto de borraja y aloe vera</li>
+    </ul>
   </div>
 </section>
 
 <section id="ana" class="ana">
-  <div class="foto revela"><img src="ana.jpg" alt="Retrato de Ana Belén López Parrón" loading="lazy"></div>
+  <div class="ana-fotos revela"><div class="foto"><img src="ana.jpg" alt="Retrato de Ana Belén López Parrón" loading="lazy"></div><img class="ana-mini" src="img/ana-trabajando.jpg" alt="Ana aplicando color en su salón" loading="lazy"></div>
   <div>
     <div class="eti revela">Conoce a Ana</div>
     <h2 class="revela">Ana Belén López Parrón</h2>
-    <p class="lead revela">Empezó en el oficio con trece años y desde entonces no ha dejado de formarse. Hoy es experta en color y balayage, creadora de la metodología BY PARRÓN y forma a otras estilistas con Glam Experience.</p>
-    <blockquote class="revela">Cada melena tiene su diseño.</blockquote>
+    <p class="lead revela">«Comencé en este sector a los trece años y desde entonces vivo enamorada de mi profesión. Llevo más de 20 años dedicada a intentar hacer un poquito más felices a las personas.»</p>
+    <blockquote class="revela">Una estilista no es solo quien peina o pone un color. Es una confidente, una amiga, alguien que quiere que luzcas tu mejor yo.</blockquote>
+    <p class="lead revela">Su lema es aprender todos los días: por eso el salón se forma sin parar para estar a la última. Hoy es experta en color y balayage, creadora de la metodología BY PARRÓN y forma a otras estilistas con Glam Experience.</p>
     <span class="firma revela" style="font-size:2.4rem">Ana Parrón</span>
     <div class="hitos revela"><div><strong>13 años</strong>cuando empezó</div><div><strong>+20 años</strong>de experiencia</div><div><strong>BY PARRÓN</strong>su metodología</div></div>
   </div>
@@ -248,7 +306,7 @@ footer a{text-decoration:none;margin-right:1.2rem}
   <p class="lead revela">Las técnicas Glam Blonde y Glam Brown explicadas por quien las aplica cada día en el salón.</p>
   <div class="formacion">
     <div class="form-c revela"><div class="ph"><img src="img/ana-trabajando.jpg" alt="Ana enseñando la técnica de color con papel de aluminio" loading="lazy"></div><div class="txt"><h3>Masterclass grupal</h3><ul><li>Formación en grupo con certificado</li><li>Teoría y práctica de las técnicas Glam</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
-    <div class="form-c revela"><div class="ph"><img src="img/ana-producto.jpg" alt="Ana Parrón en su salón" loading="lazy"></div><div class="txt"><h3>VIP Day 1 a 1</h3><ul><li>Formación privada con Ana</li><li>30 días de soporte después</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
+    <div class="form-c revela"><div class="ph"><img src="img/ana-producto.jpg" alt="En el salón Parrón Estilistas" loading="lazy"></div><div class="txt"><h3>VIP Day 1 a 1</h3><ul><li>Formación privada con Ana</li><li>30 días de soporte después</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
   </div>
   <div class="temario revela"><span>Diagnóstico capilar</span><span>Mecha test</span><span>Estrategia de diseño</span><span>Glam Blonde</span><span>Glam Brown</span><span>Corrección de color</span><span>Matización</span><span>Finalización y peinado</span><span>Mantenimiento</span><span>Fotografía para redes</span><span>Fidelización</span></div>
 </section>
@@ -300,6 +358,15 @@ footer a{text-decoration:none;margin-right:1.2rem}
   // tira de fotos del oficio: se abre en abanico al hacer scroll
   gsap.from('.tira figure',{y:80,rotation:function(i){return i%2?8:-8},opacity:0,stagger:.12,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.tira',start:'top 85%'}});
   gsap.from('.paso',{y:50,opacity:0,stagger:.15,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.pasos',start:'top 85%'}});
+  // galería: en ordenador se fija y avanza en horizontal con el scroll
+  var gal=document.getElementById('galeria');
+  if(gal&&innerWidth>860){
+    gsap.to(gal,{x:function(){return -(gal.scrollWidth-document.querySelector('.galeria-sec').clientWidth+innerWidth*.12)},ease:'none',
+      scrollTrigger:{trigger:'.galeria-sec',start:'top top',end:function(){return '+='+gal.scrollWidth*.9},scrub:1,pin:true,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.galeria figure').forEach(function(f,i){gsap.fromTo(f,{rotation:i%2?3:-3,y:i%2?30:0},{rotation:i%2?-2:2,y:i%2?0:30,ease:'none',scrollTrigger:{trigger:'.galeria-sec',start:'top top',end:'+='+gal.scrollWidth*.9,scrub:true}});});
+  }
+  gsap.from('.trat-lista li',{x:40,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.trat-lista',start:'top 85%'}});
+  gsap.fromTo('.ana-mini',{y:80,rotation:12},{y:0,rotation:4,ease:'none',scrollTrigger:{trigger:'.ana',start:'top bottom',end:'center center',scrub:true}});
   // tarjetas con inclinación 3D al pasar el ratón
   if(matchMedia('(hover:hover)').matches){
     document.querySelectorAll('.serv,.form-c,.paso').forEach(function(c){
