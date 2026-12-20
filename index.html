@@ -124,8 +124,8 @@ footer a{text-decoration:none;margin-right:1.2rem}
 .serv:hover .ph img{transform:scale(1.02)}
 .serv .txt{padding:1.6rem 1.5rem;display:flex;flex-direction:column;flex:1}
 .form-c{padding:0;overflow:hidden}
-.form-c .ph{height:260px;overflow:hidden}
-.form-c .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.form-c .ph{aspect-ratio:5/4;overflow:hidden}
+.form-c .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .form-c .txt{padding:2rem 2.2rem 2.4rem}
 /* galería de trabajos */
 .galeria-sec{overflow:hidden;padding-bottom:4rem}
@@ -155,6 +155,7 @@ footer a{text-decoration:none;margin-right:1.2rem}
   .tarjeta-g{transform:none}
   .hitos{grid-template-columns:1fr 1fr 1fr}
   .pasos{grid-template-columns:1fr}
+  .form-c .ph{aspect-ratio:4/5}
   .trat{grid-template-columns:1fr;gap:2.4rem}
   .galeria-sec{overflow:visible}
   .galeria{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-1.2rem;padding-right:1.2rem;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
@@ -353,7 +354,7 @@ footer a{text-decoration:none;margin-right:1.2rem}
   // fotos: se descubren con cortina y zoom suave
   gsap.utils.toArray('.serv .ph img,.form-c .ph img').forEach(function(im){
     gsap.fromTo(im.parentNode,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'power3.inOut',scrollTrigger:{trigger:im.parentNode,start:'top 85%'}});
-    gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+    if(im.closest('.serv'))gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
   });
   // tira de fotos del oficio: se abre en abanico al hacer scroll
   gsap.from('.tira figure',{y:80,rotation:function(i){return i%2?8:-8},opacity:0,stagger:.12,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.tira',start:'top 85%'}});
