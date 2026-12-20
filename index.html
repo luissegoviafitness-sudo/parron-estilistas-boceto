@@ -124,8 +124,9 @@ footer a{text-decoration:none;margin-right:1.2rem}
 .serv:hover .ph img{transform:scale(1.02)}
 .serv .txt{padding:1.6rem 1.5rem;display:flex;flex-direction:column;flex:1}
 .form-c{padding:0;overflow:hidden}
-.form-c .ph{aspect-ratio:5/4;overflow:hidden}
-.form-c .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.form-c .ph{aspect-ratio:1;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(1.2rem,3vw,2.2rem)}
+.form-c .ph .fondo{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) saturate(.9) brightness(1.08);opacity:.75}
+.form-c .ph img:not(.fondo){position:relative;max-width:78%;max-height:100%;width:auto;height:auto;object-fit:contain;border:6px solid #fffaf4;box-shadow:0 20px 45px rgba(60,35,15,.28)}
 .form-c .txt{padding:2rem 2.2rem 2.4rem}
 /* galería de trabajos */
 .galeria-sec{overflow:hidden;padding-bottom:4rem}
@@ -155,7 +156,7 @@ footer a{text-decoration:none;margin-right:1.2rem}
   .tarjeta-g{transform:none}
   .hitos{grid-template-columns:1fr 1fr 1fr}
   .pasos{grid-template-columns:1fr}
-  .form-c .ph{aspect-ratio:4/5}
+  .form-c .ph{aspect-ratio:1}
   .trat{grid-template-columns:1fr;gap:2.4rem}
   .galeria-sec{overflow:visible}
   .galeria{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-1.2rem;padding-right:1.2rem;padding-bottom:1rem;-webkit-overflow-scrolling:touch}
@@ -306,8 +307,8 @@ footer a{text-decoration:none;margin-right:1.2rem}
   <h2 class="revela">Formación Glam Experience</h2>
   <p class="lead revela">Las técnicas Glam Blonde y Glam Brown explicadas por quien las aplica cada día en el salón.</p>
   <div class="formacion">
-    <div class="form-c revela"><div class="ph"><img src="img/ana-trabajando.jpg" alt="Ana enseñando la técnica de color con papel de aluminio" loading="lazy"></div><div class="txt"><h3>Masterclass grupal</h3><ul><li>Formación en grupo con certificado</li><li>Teoría y práctica de las técnicas Glam</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
-    <div class="form-c revela"><div class="ph"><img src="img/ana-producto.jpg" alt="En el salón Parrón Estilistas" loading="lazy"></div><div class="txt"><h3>VIP Day 1 a 1</h3><ul><li>Formación privada con Ana</li><li>30 días de soporte después</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
+    <div class="form-c revela"><div class="ph"><img class="fondo" src="img/ana-trabajando.jpg" alt=""><img src="img/ana-trabajando.jpg" alt="Ana enseñando la técnica de color con papel de aluminio" loading="lazy"></div><div class="txt"><h3>Masterclass grupal</h3><ul><li>Formación en grupo con certificado</li><li>Teoría y práctica de las técnicas Glam</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
+    <div class="form-c revela"><div class="ph"><img class="fondo" src="img/ana-producto.jpg" alt=""><img src="img/ana-producto.jpg" alt="En el salón Parrón Estilistas" loading="lazy"></div><div class="txt"><h3>VIP Day 1 a 1</h3><ul><li>Formación privada con Ana</li><li>30 días de soporte después</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div></div>
   </div>
   <div class="temario revela"><span>Diagnóstico capilar</span><span>Mecha test</span><span>Estrategia de diseño</span><span>Glam Blonde</span><span>Glam Brown</span><span>Corrección de color</span><span>Matización</span><span>Finalización y peinado</span><span>Mantenimiento</span><span>Fotografía para redes</span><span>Fidelización</span></div>
 </section>
@@ -352,7 +353,7 @@ footer a{text-decoration:none;margin-right:1.2rem}
   });
   gsap.to('.hero .foto img',{scale:1,yPercent:-4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   // fotos: se descubren con cortina y zoom suave
-  gsap.utils.toArray('.serv .ph img,.form-c .ph img').forEach(function(im){
+  gsap.utils.toArray('.serv .ph img,.form-c .ph img:not(.fondo)').forEach(function(im){
     gsap.fromTo(im.parentNode,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'power3.inOut',scrollTrigger:{trigger:im.parentNode,start:'top 85%'}});
     if(im.closest('.serv'))gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
   });
