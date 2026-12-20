@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Parrón Estilistas · Balayage y color a medida en El Parador (boceto)</title>
+<meta name="description" content="Boceto de presentación de la nueva web de Parrón Estilistas, El Parador (Almería).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0d0c0b;--negro2:#151311;--crema:#f3ebdd;--crema2:#d9cdb8;--oro:#c9a45c;--oro2:#e6c98a;--linea:rgba(201,164,92,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--crema);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+#escena{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.firma{font-family:"Pinyon Script",cursive;color:var(--oro2)}
+.aviso{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;background:rgba(13,12,11,.85);border:1px solid var(--linea);backdrop-filter:blur(8px);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .9rem;border-radius:99px;color:var(--crema2);white-space:nowrap}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);background:rgba(13,12,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,164,92,.12)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.35rem;letter-spacing:.32em;text-transform:uppercase}
+.logo b{color:var(--oro);font-weight:600}
+nav{display:flex;gap:1.6rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1;color:var(--oro2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.6rem;border-radius:2px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:.25s}
+.btn-oro{background:var(--oro);color:var(--negro)}.btn-oro:hover{background:var(--oro2)}
+.btn-linea{border:1px solid var(--oro);color:var(--crema)}.btn-linea:hover{background:rgba(201,164,92,.12)}
+section{padding:clamp(5rem,12vw,9rem) clamp(1.2rem,6vw,6rem)}
+.eti{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.05}
+h2{font-size:clamp(2.3rem,5.5vw,4.2rem);margin:.6rem 0 1.4rem}
+h3{font-size:1.7rem}
+.lead{max-width:38rem;color:var(--crema2);font-size:1.05rem}
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem;padding-top:7rem}
+.hero h1{font-size:clamp(2.9rem,7vw,6.2rem);margin:1rem 0 1.4rem}
+.hero h1 em{color:var(--oro2);font-style:italic}
+.hero .botones{display:flex;gap:1rem;flex-wrap:wrap;margin:2.2rem 0}
+.micro{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.86rem;color:var(--crema2);border-top:1px solid var(--linea);padding-top:1.2rem;max-width:34rem}
+.micro strong{color:var(--crema);font-weight:600;font-size:1.05rem}
+.foto{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;transform:scale(1.06)}
+.foto::after{content:"";position:absolute;inset:14px;border:1px solid rgba(230,201,138,.45);pointer-events:none}
+.foto .credito{position:absolute;right:10px;bottom:8px;font-size:.62rem;color:rgba(255,255,255,.7);letter-spacing:.08em}
+/* RESEÑAS */
+.resenas{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.tarjeta-g{background:rgba(243,235,221,.05);border:1px solid var(--linea);backdrop-filter:blur(10px);padding:2.6rem;transform:perspective(900px) rotateY(-8deg) rotateX(4deg);transition:transform .6s;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.tarjeta-g:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
+.nota{font-family:"Cormorant Garamond",serif;font-size:5.5rem;line-height:1;color:var(--oro2)}
+.estrellas{color:var(--oro);letter-spacing:.2em;font-size:1.3rem}
+/* SERVICIOS */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:3rem}
+.serv{background:linear-gradient(160deg,rgba(243,235,221,.06),rgba(243,235,221,.015));border:1px solid var(--linea);padding:2rem 1.7rem;min-height:250px;display:flex;flex-direction:column;transition:transform .4s,border-color .4s;transform-style:preserve-3d}
+.serv:hover{transform:translateY(-6px);border-color:var(--oro)}
+.serv .num{font-family:"Cormorant Garamond",serif;color:var(--oro);font-size:1.1rem;letter-spacing:.2em}
+.serv h3{margin:1rem 0 .7rem}
+.serv p{color:var(--crema2);font-size:.95rem;flex:1}
+.serv .precio{margin-top:1.2rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro2)}
+.carta{margin-top:4rem;columns:2 320px;column-gap:3rem}
+.carta div{break-inside:avoid;display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--linea);padding:.9rem 0;font-size:.98rem}
+.carta span:last-child{color:var(--crema2);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+/* ANA */
+.ana{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center;background:linear-gradient(180deg,transparent,rgba(201,164,92,.06),transparent)}
+.ana .foto{aspect-ratio:1}
+.ana .foto img{object-position:50% 25%;transform:none}
+.ana blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;color:var(--crema);border-left:2px solid var(--oro);padding-left:1.4rem;margin:2rem 0}
+.hitos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.hitos div{border-top:1px solid var(--oro);padding-top:.8rem;font-size:.88rem;color:var(--crema2)}
+.hitos strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--crema);font-weight:500}
+/* FORMACION */
+.formacion{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+.form-c{border:1px solid var(--linea);padding:2.4rem;background:rgba(13,12,11,.6);backdrop-filter:blur(6px)}
+.form-c ul{list-style:none;margin-top:1.2rem}
+.form-c li{padding:.45rem 0 .45rem 1.4rem;position:relative;color:var(--crema2);font-size:.95rem}
+.form-c li::before{content:"";position:absolute;left:0;top:1rem;width:8px;height:1px;background:var(--oro)}
+.temario{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.temario span{border:1px solid var(--linea);padding:.4rem .9rem;border-radius:99px;font-size:.8rem;color:var(--crema2)}
+/* RESERVA */
+.reserva{text-align:center;background:radial-gradient(ellipse at center,rgba(201,164,92,.14),transparent 65%)}
+.reserva h2{font-size:clamp(2.6rem,7vw,5.5rem)}
+.reserva .lead{margin:0 auto 2.4rem}
+.reserva .botones{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.prox{margin-top:2rem;font-size:.82rem;color:var(--crema2);letter-spacing:.06em}
+/* CONTACTO */
+.contacto{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem}
+.contacto dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.6rem;margin-top:1.6rem;font-size:.97rem}
+.contacto dt{color:var(--oro);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding-top:.2rem}
+.contacto dd{color:var(--crema2)}
+.mapa{border:1px solid var(--linea);min-height:340px;filter:grayscale(1) invert(.92) contrast(.9) sepia(.25)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0}
+footer{border-top:1px solid var(--linea);padding:2.4rem clamp(1.2rem,6vw,6rem) 5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--crema2)}
+footer a{text-decoration:none;margin-right:1.2rem}
+.revela{opacity:0;transform:translateY(40px)}
+@media (max-width:860px){
+  nav{display:none}
+  .logo{font-size:1.05rem;letter-spacing:.18em;white-space:nowrap}
+  .hero,.resenas,.ana,.contacto,.formacion{grid-template-columns:1fr}
+  .hero{padding-top:6rem;gap:2rem}
+  .hero .foto{order:-1;aspect-ratio:4/4.4}
+  .tarjeta-g{transform:none}
+  .hitos{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none}#escena{display:none}}
+</style>
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="aviso">Boceto de presentación · no publicado</div>
+
+<header>
+  <div class="logo">Parrón <b>·</b> Estilistas</div>
+  <nav><a href="#servicios">Servicios</a><a href="#ana">Ana</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn btn-oro" href="#reservar" style="min-height:40px;padding:.6rem 1.1rem">Reservar</a>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eti revela">El Parador · Almería</div>
+    <h1 class="revela">Balayage y color <em>a medida</em> en El Parador</h1>
+    <p class="lead revela">Más de 20 años de oficio en el color. Ana Belén López Parrón, creadora de la metodología BY PARRÓN y formadora de estilistas con Glam Experience.</p>
+    <div class="botones revela"><a class="btn btn-oro" href="#reservar">Reservar cita</a><a class="btn btn-linea" href="#servicios">Ver trabajos</a></div>
+    <div class="micro revela"><span><strong>4,8 ★</strong> en Google</span><span><strong>64</strong> reseñas</span><span><strong>33,4 mil</strong> en Instagram</span></div>
+  </div>
+  <div class="foto revela"><img src="ana.jpg" alt="Ana Belén López Parrón, estilista y formadora, en el sillón de su salón" width="1440" height="1440"><span class="credito">Foto: crédito del fotógrafo pendiente</span></div>
+</section>
+
+<section id="resenas" class="resenas">
+  <div>
+    <div class="eti revela">Lo que dicen las clientas</div>
+    <h2 class="revela">La confianza se gana <em class="serif" style="color:var(--oro2)">mechón a mechón</em></h2>
+    <p class="lead revela">Aquí irán las reseñas reales de Google, pasando de una en una, cada una con su enlace para comprobarla.</p>
+  </div>
+  <div class="tarjeta-g revela">
+    <div class="nota">4,8</div>
+    <div class="estrellas">★★★★★</div>
+    <p style="margin:1rem 0 1.6rem;color:var(--crema2)">64 reseñas en Google</p>
+    <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&query=Parr%C3%B3n+Estilistas+Calle+Hortichuelas+20+El+Parador" target="_blank" rel="noopener">Leer las reseñas en Google</a>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="eti revela">Servicios estrella</div>
+  <h2 class="revela">El color es nuestra firma</h2>
+  <p class="lead revela">Cada servicio empieza con un diagnóstico del cabello. Diseñamos el resultado contigo y te explicamos cómo mantenerlo.</p>
+  <div class="rejilla">
+    <article class="serv revela"><span class="num">01</span><h3>Balayage</h3><p>Glam Blonde, Glam Brown, Air Touch y full blond. Luz natural que crece bonita.</p><span class="precio">Precio desde · a confirmar</span></article>
+    <article class="serv revela"><span class="num">02</span><h3>Corrección de color</h3><p>Diagnóstico y mecha test antes de empezar, para recuperar el color sin castigar el pelo.</p><span class="precio">Precio desde · a confirmar</span></article>
+    <article class="serv revela"><span class="num">03</span><h3>Alisado orgánico</h3><p>Antifrizz y brillo con un acabado natural y fácil de llevar en casa.</p><span class="precio">Precio desde · a confirmar</span></article>
+    <article class="serv revela"><span class="num">04</span><h3>Peinados de evento</h3><p>Bodas y comuniones. Recogidos y ondas pensados para durar todo el día.</p><span class="precio">Precio desde · a confirmar</span></article>
+  </div>
+  <div class="carta revela">
+    <div><span>Coloración: tinte, mechas y reflejos</span><span>A confirmar</span></div>
+    <div><span>Recuperación e hidratación capilar</span><span>A confirmar</span></div>
+    <div><span>Corte y peinado</span><span>A confirmar</span></div>
+    <div><span>Asesoramiento personalizado</span><span>A confirmar</span></div>
+    <div><span>Balayage Air Touch</span><span>A confirmar</span></div>
+    <div><span>Full blond</span><span>A confirmar</span></div>
+  </div>
+</section>
+
+<section id="ana" class="ana">
+  <div class="foto revela"><img src="ana.jpg" alt="Retrato de Ana Belén López Parrón" loading="lazy"></div>
+  <div>
+    <div class="eti revela">Conoce a Ana</div>
+    <h2 class="revela">Ana Belén López Parrón</h2>
+    <p class="lead revela">Empezó en el oficio con trece años y desde entonces no ha dejado de formarse. Hoy es experta en color y balayage, creadora de la metodología BY PARRÓN y forma a otras estilistas con Glam Experience.</p>
+    <blockquote class="revela">Cada melena tiene su diseño.</blockquote>
+    <span class="firma revela" style="font-size:2.4rem">Ana Parrón</span>
+    <div class="hitos revela"><div><strong>13 años</strong>cuando empezó</div><div><strong>+20 años</strong>de experiencia</div><div><strong>BY PARRÓN</strong>su metodología</div></div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="eti revela">Para estilistas</div>
+  <h2 class="revela">Formación Glam Experience</h2>
+  <p class="lead revela">Las técnicas Glam Blonde y Glam Brown explicadas por quien las aplica cada día en el salón.</p>
+  <div class="formacion">
+    <div class="form-c revela"><h3>Masterclass grupal</h3><ul><li>Formación en grupo con certificado</li><li>Teoría y práctica de las técnicas Glam</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div>
+    <div class="form-c revela"><h3>VIP Day 1 a 1</h3><ul><li>Formación privada con Ana</li><li>30 días de soporte después</li><li>Fecha, lugar, precio y plazas: próximamente</li></ul></div>
+  </div>
+  <div class="temario revela"><span>Diagnóstico capilar</span><span>Mecha test</span><span>Estrategia de diseño</span><span>Glam Blonde</span><span>Glam Brown</span><span>Corrección de color</span><span>Matización</span><span>Finalización y peinado</span><span>Mantenimiento</span><span>Fotografía para redes</span><span>Fidelización</span></div>
+</section>
+
+<section id="reservar" class="reserva">
+  <div class="eti revela">Tu cita</div>
+  <h2 class="revela">Reserva tu momento</h2>
+  <p class="lead revela">Llámanos y te buscamos hueco. Muy pronto podrás elegir servicio, día y hora aquí mismo.</p>
+  <div class="botones revela"><a class="btn btn-oro" href="tel:+34614431615">Llamar al 614 43 16 15</a><a class="btn btn-linea" href="tel:+34950550258">Fijo 950 55 02 58</a></div>
+  <p class="prox revela">Próximamente: reserva online con calendario de huecos reales.</p>
+</section>
+
+<section id="contacto" class="contacto">
+  <div>
+    <div class="eti revela">Contacto</div>
+    <h2 class="revela">Te esperamos en El Parador</h2>
+    <dl class="revela">
+      <dt>Dirección</dt><dd>Calle Hortichuelas 20, El Parador (Almería)</dd>
+      <dt>Teléfonos</dt><dd><a href="tel:+34950550258">950 55 02 58</a> · <a href="tel:+34614431615">614 43 16 15</a></dd>
+      <dt>Horario</dt><dd>Martes y miércoles 09:30–13:30 y 16:30–20:00<br>Jueves y viernes 09:30–18:00<br>Sábado 09:00–14:00<br>Domingo y lunes cerrado</dd>
+      <dt>Redes</dt><dd><a href="https://www.instagram.com/parronestilistas/" target="_blank" rel="noopener">Instagram @parronestilistas</a><br><a href="https://www.tiktok.com/@parronestilistas_" target="_blank" rel="noopener">TikTok @parronestilistas_</a></dd>
+    </dl>
+  </div>
+  <div class="mapa revela"><iframe title="Mapa de Parrón Estilistas" loading="lazy" src="https://maps.google.com/maps?q=Calle%20Hortichuelas%2020%2C%20El%20Parador%2C%20Almer%C3%ADa&z=16&output=embed"></iframe></div>
+</section>
+</main>
+
+<footer>
+  <div><span class="serif" style="font-size:1.1rem;letter-spacing:.25em">PARRÓN · ESTILISTAS</span><br>© 2026 Parrón Estilistas</div>
+  <div><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Condiciones de reserva</a></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!window.gsap||reduce){document.querySelectorAll('.revela').forEach(function(e){e.style.opacity=1;e.style.transform='none'});return;}
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.revela').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  gsap.to('.hero .foto img',{scale:1,yPercent:-4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+})();
+</script>
+<script type="module">
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+try{
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const canvas=document.getElementById('escena');
+const movil=innerWidth<760;
+const r=new THREE.WebGLRenderer({canvas,antialias:!movil,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,movil?1.25:1.6));
+r.setSize(innerWidth,innerHeight);
+r.toneMapping=THREE.ACESFilmicToneMapping;
+const s=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);cam.position.z=14;
+s.add(new THREE.AmbientLight(0xfff1dc,.55));
+const l1=new THREE.DirectionalLight(0xffe2b0,2.2);l1.position.set(5,6,8);s.add(l1);
+const l2=new THREE.DirectionalLight(0xc9a45c,1.2);l2.position.set(-6,-3,4);s.add(l2);
+const l3=new THREE.PointLight(0xffffff,30,30);l3.position.set(0,0,9);s.add(l3);
+// entorno simple para reflejos
+const pm=new THREE.PMREMGenerator(r);
+const env=new THREE.Scene();env.background=new THREE.Color(0x2a2117);
+const bl=new THREE.Mesh(new THREE.SphereGeometry(5,16,16),new THREE.MeshBasicMaterial({color:0xf3d9a0,side:THREE.BackSide}));
+env.add(bl);
+const panel=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.MeshBasicMaterial({color:0xffffff}));panel.position.set(2,3,-3);panel.lookAt(0,0,0);env.add(panel);
+s.environment=pm.fromScene(env,.04).texture;
+const oro=new THREE.MeshStandardMaterial({color:0xd4ae63,metalness:1,roughness:.22});
+const negro=new THREE.MeshStandardMaterial({color:0x111111,metalness:.2,roughness:.55});
+const crema=new THREE.MeshStandardMaterial({color:0xeee3cf,metalness:0,roughness:.45});
+const cristal=new THREE.MeshPhysicalMaterial({color:0xf6e7c6,metalness:0,roughness:.08,transmission:.9,thickness:.6,ior:1.45,transparent:true});
+const grupo=[];
+function horquilla(){const c=new THREE.CatmullRomCurve3([new THREE.Vector3(-.15,-1.1,0),new THREE.Vector3(-.15,.7,0),new THREE.Vector3(0,.95,0),new THREE.Vector3(.15,.7,0),new THREE.Vector3(.12,0,0),new THREE.Vector3(.18,-.3,0),new THREE.Vector3(.12,-.6,0),new THREE.Vector3(.15,-1.1,0)]);return new THREE.Mesh(new THREE.TubeGeometry(c,60,.045,8),oro);}
+function gota(){const p=[];for(let i=0;i<=24;i++){const t=i/24,a=t*Math.PI;p.push(new THREE.Vector2(Math.sin(a)*.42*Math.pow(1-t,.35)*1.25,-Math.cos(a)*.5+t*t*.55));}return new THREE.Mesh(new THREE.LatheGeometry(p,28),Math.random()<.5?oro:cristal);}
+function botella(mat){const p=[[0,-1],[.45,-1],[.5,-.9],[.5,.45],[.38,.7],[.2,.8],[.2,1.05],[0,1.05]].map(v=>new THREE.Vector2(v[0],v[1]));const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.LatheGeometry(p,32),mat));const t=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.35,24),oro);t.position.y=1.2;g.add(t);return g;}
+function tijeras(){const g=new THREE.Group();for(const sg of[1,-1]){const h=new THREE.Group();const anillo=new THREE.Mesh(new THREE.TorusGeometry(.32,.07,12,32),negro);anillo.position.set(sg*.35,-.75,0);h.add(anillo);const hoja=new THREE.Mesh(new THREE.BoxGeometry(.11,1.9,.04),oro);hoja.position.set(0,.45,sg*.03);hoja.rotation.z=-sg*.12;h.add(hoja);const brazo=new THREE.Mesh(new THREE.BoxGeometry(.09,.55,.05),negro);brazo.position.set(sg*.2,-.35,0);brazo.rotation.z=sg*.5;h.add(brazo);h.userData.sg=sg;g.add(h);}g.userData.tijeras=true;return g;}
+function peine(){const g=new THREE.Group();const lomo=new THREE.Mesh(new THREE.BoxGeometry(2.2,.28,.08),negro);g.add(lomo);for(let i=0;i<22;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(.045,.5,.06),negro);d.position.set(-1.02+i*.097,-.38,0);g.add(d);}const filo=new THREE.Mesh(new THREE.BoxGeometry(2.2,.03,.09),oro);filo.position.y=.15;g.add(filo);return g;}
+function cinta(){const c=new THREE.CatmullRomCurve3(Array.from({length:9},(_,i)=>new THREE.Vector3(i*.35-1.4,Math.sin(i*.9)*.35,Math.cos(i*.7)*.25)));return new THREE.Mesh(new THREE.TubeGeometry(c,80,.06,8),new THREE.MeshStandardMaterial({color:0xb98a4e,metalness:.5,roughness:.35}));}
+const fabricas=[horquilla,gota,()=>botella(crema),()=>botella(negro),tijeras,peine,cinta,horquilla,gota,gota,()=>botella(cristal),horquilla];
+const n=movil?9:15;
+for(let i=0;i<n;i++){
+  const o=fabricas[i%fabricas.length]();
+  const lado=i%2?1:-1;
+  const z=-1-Math.random()*3;
+  const ancho=(cam.position.z-z)*Math.tan(THREE.MathUtils.degToRad(20))*cam.aspect;
+  o.position.set(lado*ancho*(movil?1.02:.9+Math.random()*.12),(Math.random()-.5)*14-i*1.2+6,z);
+  o.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
+  const esc=(movil?.4:.6)+Math.random()*.25;o.scale.setScalar(esc);
+  o.userData.v={x:(Math.random()-.5)*.004,y:(Math.random()-.5)*.006,z:(Math.random()-.5)*.003};
+  o.userData.base=o.position.y;o.userData.f=Math.random()*6;
+  s.add(o);grupo.push(o);
+}
+let mx=0,my=0,sc=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){mx=e.gamma/60;my=(e.beta-45)/90}});
+addEventListener('scroll',()=>{sc=scrollY},{passive:true});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+let visible=true;document.addEventListener('visibilitychange',()=>visible=!document.hidden);
+const clock=new THREE.Clock();
+(function bucle(){
+  requestAnimationFrame(bucle);if(!visible)return;
+  const t=clock.getElapsedTime();
+  const desp=sc/innerHeight;
+  grupo.forEach((o,i)=>{
+    const v=o.userData.v;o.rotation.x+=v.x;o.rotation.y+=v.y;o.rotation.z+=v.z;
+    let y=o.userData.base+Math.sin(t*.6+o.userData.f)*.35+desp*(2.2+(i%4)*.6);
+    y=((y+12)%24+24)%24-12;o.position.y=y;
+    if(o.userData.tijeras){const a=Math.abs(Math.sin(t*1.4+i))*.35;o.children.forEach(h=>h.rotation.z=h.userData.sg*a);}
+  });
+  cam.position.x+=(mx*1.4-cam.position.x)*.04;cam.position.y+=(-my*1-cam.position.y)*.04;cam.lookAt(0,0,0);
+  r.render(s,cam);
+})();
+}catch(e){console.warn('3D desactivado',e)}}
+</script>
+</body>
+</html>
