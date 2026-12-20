@@ -10,24 +10,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--negro:#0d0c0b;--negro2:#151311;--crema:#f3ebdd;--crema2:#d9cdb8;--oro:#c9a45c;--oro2:#e6c98a;--linea:rgba(201,164,92,.28)}
+:root{--negro:#f8f1ea;--negro2:#f1e4da;--crema:#2b211b;--crema2:#6e5d50;--oro:#b98b4a;--oro2:#9a6f35;--linea:rgba(154,111,53,.28);--rosa:#f2dfd8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--negro);color:var(--crema);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+body{background:linear-gradient(180deg,#faf4ee 0%,#f4e3dc 35%,#f8efe6 65%,#f1e2da 100%);color:var(--crema);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
 #escena{position:fixed;inset:0;z-index:0;pointer-events:none}
 main,header,footer{position:relative;z-index:1}
 a{color:inherit}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .firma{font-family:"Pinyon Script",cursive;color:var(--oro2)}
-.aviso{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;background:rgba(13,12,11,.85);border:1px solid var(--linea);backdrop-filter:blur(8px);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .9rem;border-radius:99px;color:var(--crema2);white-space:nowrap}
-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);background:rgba(13,12,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,164,92,.12)}
+.aviso{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;background:rgba(255,250,245,.9);border:1px solid var(--linea);backdrop-filter:blur(8px);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .9rem;border-radius:99px;color:var(--crema2);white-space:nowrap}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);background:rgba(250,244,238,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(154,111,53,.15)}
 .logo{font-family:"Cormorant Garamond",serif;font-size:1.35rem;letter-spacing:.32em;text-transform:uppercase}
 .logo b{color:var(--oro);font-weight:600}
 nav{display:flex;gap:1.6rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
 nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1;color:var(--oro2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.6rem;border-radius:2px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:.25s}
-.btn-oro{background:var(--oro);color:var(--negro)}.btn-oro:hover{background:var(--oro2)}
-.btn-linea{border:1px solid var(--oro);color:var(--crema)}.btn-linea:hover{background:rgba(201,164,92,.12)}
+.btn-oro{background:var(--oro);color:#fff}.btn-oro:hover{background:var(--oro2)}
+.btn-linea{border:1px solid var(--oro);color:var(--crema)}.btn-linea:hover{background:rgba(185,139,74,.12)}
 section{padding:clamp(5rem,12vw,9rem) clamp(1.2rem,6vw,6rem)}
 .eti{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
 h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.05}
@@ -41,29 +41,29 @@ h3{font-size:1.7rem}
 .hero .botones{display:flex;gap:1rem;flex-wrap:wrap;margin:2.2rem 0}
 .micro{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.86rem;color:var(--crema2);border-top:1px solid var(--linea);padding-top:1.2rem;max-width:34rem}
 .micro strong{color:var(--crema);font-weight:600;font-size:1.05rem}
-.foto{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.foto{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;box-shadow:0 40px 90px rgba(110,70,30,.22)}
 .foto img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;transform:scale(1.06)}
-.foto::after{content:"";position:absolute;inset:14px;border:1px solid rgba(230,201,138,.45);pointer-events:none}
+.foto::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,240,215,.7);pointer-events:none}
 .foto .credito{position:absolute;right:10px;bottom:8px;font-size:.62rem;color:rgba(255,255,255,.7);letter-spacing:.08em}
 /* RESEÑAS */
 .resenas{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.tarjeta-g{background:rgba(243,235,221,.05);border:1px solid var(--linea);backdrop-filter:blur(10px);padding:2.6rem;transform:perspective(900px) rotateY(-8deg) rotateX(4deg);transition:transform .6s;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.tarjeta-g{background:rgba(255,255,255,.6);border:1px solid var(--linea);backdrop-filter:blur(10px);padding:2.6rem;transform:perspective(900px) rotateY(-8deg) rotateX(4deg);transition:transform .6s;box-shadow:0 30px 70px rgba(110,70,30,.16)}
 .tarjeta-g:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
 .nota{font-family:"Cormorant Garamond",serif;font-size:5.5rem;line-height:1;color:var(--oro2)}
 .estrellas{color:var(--oro);letter-spacing:.2em;font-size:1.3rem}
 /* SERVICIOS */
 .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:3rem}
-.serv{background:linear-gradient(160deg,rgba(243,235,221,.06),rgba(243,235,221,.015));border:1px solid var(--linea);padding:2rem 1.7rem;min-height:250px;display:flex;flex-direction:column;transition:transform .4s,border-color .4s;transform-style:preserve-3d}
+.serv{background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,248,242,.45));box-shadow:0 18px 40px rgba(110,70,30,.08);border:1px solid var(--linea);padding:2rem 1.7rem;min-height:250px;display:flex;flex-direction:column;transition:transform .4s,border-color .4s;transform-style:preserve-3d}
 .serv:hover{transform:translateY(-6px);border-color:var(--oro)}
 .serv .num{font-family:"Cormorant Garamond",serif;color:var(--oro);font-size:1.1rem;letter-spacing:.2em}
 .serv h3{margin:1rem 0 .7rem}
 .serv p{color:var(--crema2);font-size:.95rem;flex:1}
-.serv .precio{margin-top:1.2rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro2)}
+.serv .precio{margin-top:1.2rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro2);font-weight:500}
 .carta{margin-top:4rem;columns:2 320px;column-gap:3rem}
 .carta div{break-inside:avoid;display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--linea);padding:.9rem 0;font-size:.98rem}
 .carta span:last-child{color:var(--crema2);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 /* ANA */
-.ana{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center;background:linear-gradient(180deg,transparent,rgba(201,164,92,.06),transparent)}
+.ana{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center;background:linear-gradient(180deg,transparent,rgba(242,214,204,.55),transparent)}
 .ana .foto{aspect-ratio:1}
 .ana .foto img{object-position:50% 25%;transform:none}
 .ana blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;color:var(--crema);border-left:2px solid var(--oro);padding-left:1.4rem;margin:2rem 0}
@@ -72,14 +72,14 @@ h3{font-size:1.7rem}
 .hitos strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--crema);font-weight:500}
 /* FORMACION */
 .formacion{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
-.form-c{border:1px solid var(--linea);padding:2.4rem;background:rgba(13,12,11,.6);backdrop-filter:blur(6px)}
+.form-c{border:1px solid var(--linea);padding:2.4rem;background:rgba(255,255,255,.62);backdrop-filter:blur(6px)}
 .form-c ul{list-style:none;margin-top:1.2rem}
 .form-c li{padding:.45rem 0 .45rem 1.4rem;position:relative;color:var(--crema2);font-size:.95rem}
 .form-c li::before{content:"";position:absolute;left:0;top:1rem;width:8px;height:1px;background:var(--oro)}
 .temario{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .temario span{border:1px solid var(--linea);padding:.4rem .9rem;border-radius:99px;font-size:.8rem;color:var(--crema2)}
 /* RESERVA */
-.reserva{text-align:center;background:radial-gradient(ellipse at center,rgba(201,164,92,.14),transparent 65%)}
+.reserva{text-align:center;background:radial-gradient(ellipse at center,rgba(242,205,190,.7),transparent 68%)}
 .reserva h2{font-size:clamp(2.6rem,7vw,5.5rem)}
 .reserva .lead{margin:0 auto 2.4rem}
 .reserva .botones{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
@@ -89,7 +89,7 @@ h3{font-size:1.7rem}
 .contacto dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.6rem;margin-top:1.6rem;font-size:.97rem}
 .contacto dt{color:var(--oro);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding-top:.2rem}
 .contacto dd{color:var(--crema2)}
-.mapa{border:1px solid var(--linea);min-height:340px;filter:grayscale(1) invert(.92) contrast(.9) sepia(.25)}
+.mapa{border:1px solid var(--linea);min-height:340px;filter:grayscale(.35) sepia(.2)}
 .mapa iframe{width:100%;height:100%;min-height:340px;border:0}
 footer{border-top:1px solid var(--linea);padding:2.4rem clamp(1.2rem,6vw,6rem) 5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--crema2)}
 footer a{text-decoration:none;margin-right:1.2rem}
@@ -332,7 +332,7 @@ function secador(){
   const N=movil?40:90,pos=new Float32Array(N*3),vida=new Float32Array(N);
   for(let i=0;i<N;i++){vida[i]=Math.random();}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const aire=new THREE.Points(geo,new THREE.PointsMaterial({color:0xf3dca5,size:.05,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
+  const aire=new THREE.Points(geo,new THREE.PointsMaterial({color:0xb07a3a,size:.045,transparent:true,opacity:.6,depthWrite:false}));
   g.add(aire);
   g.userData.anim=(t)=>{
     for(let i=0;i<N;i++){vida[i]=(vida[i]+.012)%1;const v=vida[i],a=i*2.399;
