@@ -211,6 +211,39 @@ section{padding:clamp(3.5rem,7vw,6rem) clamp(1.2rem,6vw,6rem)}
 @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none}#escena{display:none}
   .escenario{height:auto;perspective:none}.anillo{position:static;width:auto;height:auto;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
   .res{position:relative;transform:none!important;opacity:1!important}.res-ctl{display:none}}
+/* reserva de cita */
+.cita{max-width:72rem;margin:0 auto 2.4rem;display:grid;grid-template-columns:1fr 1.15fr;gap:1.2rem;text-align:left}
+.cita-paso{background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,248,242,.6));border:1px solid var(--linea);box-shadow:0 18px 40px rgba(110,70,30,.08);padding:1.5rem}
+.cita-paso h3{font-size:1.55rem;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.cita-paso h3 span{width:2rem;height:2rem;border-radius:50%;background:var(--oro2);color:#fff;font:500 .95rem Inter,sans-serif;display:grid;place-items:center}
+.cita-serv{display:grid;gap:.5rem}
+.cita-serv button,.cita-horas button{font:inherit;cursor:pointer;border:1px solid var(--linea);background:#fff;color:var(--crema);padding:.7rem .9rem;text-align:left;border-radius:2px;transition:background .2s,border-color .2s,color .2s}
+.cita-serv button:hover,.cita-horas button:hover{border-color:var(--oro)}
+.cita-serv button[aria-checked=true],.cita-horas button[aria-pressed=true]{background:var(--oro2);border-color:var(--oro2);color:#fff}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.cal-cab strong{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:500;text-transform:capitalize}
+.cal-cab button{width:44px;height:44px;border:1px solid var(--linea);background:#fff;cursor:pointer;font-size:1.3rem;color:var(--crema)}
+.cal-cab button:disabled{opacity:.35;cursor:default}
+.cal-dias,.cal-rejilla{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;text-align:center}
+.cal-dias span{font-size:.72rem;letter-spacing:.12em;color:var(--crema2);padding:.3rem 0}
+.cal-rejilla button{aspect-ratio:1;min-width:0;padding:0;border:1px solid transparent;background:#fff;cursor:pointer;font:inherit;color:var(--crema);border-radius:2px}
+.cal-rejilla button:hover:not(:disabled){border-color:var(--oro)}
+.cal-rejilla button:disabled{background:transparent;color:rgba(87,70,57,.35);cursor:default;text-decoration:line-through}
+.cal-rejilla button[aria-pressed=true]{background:var(--oro2);color:#fff}
+.cal-rejilla .hoy{box-shadow:inset 0 0 0 1px var(--oro)}
+.cal-ley{font-size:.78rem;color:var(--crema2);margin-top:.6rem}
+.cita-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.45rem}
+.cita-horas button{text-align:center;padding:.6rem .3rem}
+.cita-horas .franja{grid-column:1/-1;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2);margin-top:.4rem}
+.cita-vacio{grid-column:1/-1;color:var(--crema2);font-size:.92rem}
+.cita-fin label{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--crema2)}
+.cita-fin input{display:block;width:100%;margin-top:.4rem;padding:.75rem .9rem;border:1px solid var(--linea);background:#fff;font:inherit;font-size:1rem;color:var(--crema);text-transform:none;letter-spacing:0}
+.cita-resumen{margin:1.1rem 0;font-family:"Cormorant Garamond",serif;font-size:1.35rem;line-height:1.3}
+.cita-fin .btn{width:100%}
+.cita-fin .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.cita-nota{font-size:.8rem;color:var(--crema2);margin-top:.8rem}
+.cita :focus-visible{outline:2px solid var(--oro2);outline-offset:2px}
+@media (max-width:860px){.cita{grid-template-columns:1fr}.cita-paso{padding:1.15rem}}
 </style>
 </head>
 <body>
@@ -359,9 +392,34 @@ section{padding:clamp(3.5rem,7vw,6rem) clamp(1.2rem,6vw,6rem)}
 <section id="reservar" class="reserva">
   <div class="eti revela">Tu cita</div>
   <h2 class="revela">Reserva tu momento</h2>
-  <p class="lead revela">Llámanos y te buscamos hueco. Muy pronto podrás elegir servicio, día y hora aquí mismo.</p>
-  <div class="botones revela"><a class="btn btn-oro" href="tel:+34614431615">Llamar al 614 43 16 15</a><a class="btn btn-linea" href="tel:+34950550258">Fijo 950 55 02 58</a></div>
-  <p class="prox revela">Próximamente: reserva online con calendario de huecos reales.</p>
+  <p class="lead revela">Elige servicio, día y hora. Te confirmamos la cita por WhatsApp.</p>
+  <div class="cita revela" id="cita">
+    <div class="cita-paso">
+      <h3><span>1</span> Servicio</h3>
+      <div class="cita-serv" id="cita-serv" role="radiogroup" aria-label="Servicio"></div>
+    </div>
+    <div class="cita-paso">
+      <h3><span>2</span> Día</h3>
+      <div class="cal">
+        <div class="cal-cab"><button type="button" id="cal-ant" aria-label="Mes anterior">‹</button><strong id="cal-mes" aria-live="polite"></strong><button type="button" id="cal-sig" aria-label="Mes siguiente">›</button></div>
+        <div class="cal-dias" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="cal-rejilla" id="cal-rejilla"></div>
+        <p class="cal-ley">Domingo y lunes cerrado</p>
+      </div>
+    </div>
+    <div class="cita-paso">
+      <h3><span>3</span> Hora</h3>
+      <div class="cita-horas" id="cita-horas"><p class="cita-vacio">Elige primero un día.</p></div>
+    </div>
+    <div class="cita-paso cita-fin">
+      <h3><span>4</span> Tus datos</h3>
+      <label>Nombre<input id="cita-nombre" type="text" autocomplete="given-name" maxlength="60"></label>
+      <div class="cita-resumen" id="cita-resumen" aria-live="polite">Elige servicio, día y hora.</div>
+      <a class="btn btn-oro" id="cita-enviar" href="#reservar" aria-disabled="true">Pedir cita por WhatsApp</a>
+      <p class="cita-nota">Duración y precio según diagnóstico: te lo confirmamos al responder. Si lo prefieres, llámanos.</p>
+    </div>
+  </div>
+  <div class="botones revela"><a class="btn btn-linea" href="tel:+34614431615">Llamar al 614 43 16 15</a><a class="btn btn-linea" href="tel:+34950550258">Fijo 950 55 02 58</a></div>
 </section>
 
 <section id="contacto" class="contacto">
@@ -456,6 +514,63 @@ section{padding:clamp(3.5rem,7vw,6rem) clamp(1.2rem,6vw,6rem)}
 // mapa: solo se carga si la persona lo pide
 (function(){var b=document.getElementById('ver-mapa');if(!b)return;b.addEventListener('click',function(){
   document.getElementById('mapa').innerHTML='<iframe title="Mapa de Parrón Estilistas" src="https://maps.google.com/maps?q=Calle%20Hortichuelas%2020%2C%20El%20Parador%2C%20Almer%C3%ADa&z=16&output=embed"></iframe>';});})();
+// reserva de cita: servicio, día y hora según el horario del salón; se envía por WhatsApp
+(function(){
+  var WA='34614431615';
+  var SERV=['Balayage (Glam Blonde, Glam Brown, Air Touch)','Mechas, puntos de luz y reflejos','Tinte y tinte sin amoníaco','Corrección de color','Glossy y matizadores','Decoloración y color fantasía','Alisado de keratina sin formol','Ondas surferas y moldeador','Corte y cambio de imagen','Tratamiento capilar','Peinado de evento (novias, comuniones, madrinas)','Diagnóstico capilar'];
+  // horario: 0=domingo ... 6=sábado; tramos [inicio, fin] en minutos (última cita 30 min antes del cierre)
+  var H={2:[[570,810],[990,1200]],3:[[570,810],[990,1200]],4:[[570,1080]],5:[[570,1080]],6:[[540,840]]};
+  var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var est={serv:null,dia:null,hora:null};
+  var hoy=new Date();hoy.setHours(0,0,0,0);
+  var limite=new Date(hoy);limite.setDate(limite.getDate()+60);
+  var vista=new Date(hoy.getFullYear(),hoy.getMonth(),1);
+  var $=function(id){return document.getElementById(id)};
+  var hhmm=function(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  // servicios
+  SERV.forEach(function(s){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.textContent=s;
+    b.addEventListener('click',function(){est.serv=s;[].forEach.call($('cita-serv').children,function(x){x.setAttribute('aria-checked',x===b?'true':'false')});resumen()});$('cita-serv').appendChild(b)});
+  function abierto(d){return !!H[d.getDay()]&&d>=hoy&&d<=limite}
+  function pintaCal(){
+    var r=$('cal-rejilla');r.innerHTML='';$('cal-mes').textContent=MESES[vista.getMonth()]+' '+vista.getFullYear();
+    var desf=(vista.getDay()+6)%7;for(var i=0;i<desf;i++)r.appendChild(document.createElement('span'));
+    var n=new Date(vista.getFullYear(),vista.getMonth()+1,0).getDate();
+    for(var d=1;d<=n;d++){(function(f){var b=document.createElement('button');b.type='button';b.textContent=f.getDate();
+      b.setAttribute('aria-label',DIAS[f.getDay()]+' '+f.getDate()+' de '+MESES[f.getMonth()]+(abierto(f)?'':' (no disponible)'));
+      if(+f===+hoy)b.className='hoy';
+      if(!abierto(f))b.disabled=true;
+      b.setAttribute('aria-pressed',est.dia&&+est.dia===+f?'true':'false');
+      b.addEventListener('click',function(){est.dia=f;est.hora=null;pintaCal();pintaHoras();resumen()});r.appendChild(b)})(new Date(vista.getFullYear(),vista.getMonth(),d))}
+    $('cal-ant').disabled=vista<=new Date(hoy.getFullYear(),hoy.getMonth(),1);
+    $('cal-sig').disabled=new Date(vista.getFullYear(),vista.getMonth()+1,1)>limite;
+  }
+  $('cal-ant').addEventListener('click',function(){vista=new Date(vista.getFullYear(),vista.getMonth()-1,1);pintaCal()});
+  $('cal-sig').addEventListener('click',function(){vista=new Date(vista.getFullYear(),vista.getMonth()+1,1);pintaCal()});
+  function pintaHoras(){
+    var c=$('cita-horas');c.innerHTML='';if(!est.dia){c.innerHTML='<p class="cita-vacio">Elige primero un día.</p>';return}
+    var ahora=new Date(),esHoy=+est.dia===+hoy,minAhora=ahora.getHours()*60+ahora.getMinutes()+60,hay=0;
+    H[est.dia.getDay()].forEach(function(t){
+      var p=document.createElement('p');p.className='franja';p.textContent=t[0]<840?'Mañana':'Tarde';if(H[est.dia.getDay()].length<2)p=null;
+      var bs=[];for(var m=t[0];m<=t[1]-30;m+=30){if(esHoy&&m<minAhora)continue;(function(h){var b=document.createElement('button');b.type='button';b.textContent=h;
+        b.setAttribute('aria-pressed',est.hora===h?'true':'false');
+        b.addEventListener('click',function(){est.hora=h;[].forEach.call(c.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});resumen()});bs.push(b)})(hhmm(m))}
+      if(bs.length){if(p)c.appendChild(p);bs.forEach(function(b){c.appendChild(b)});hay+=bs.length}});
+    if(!hay)c.innerHTML='<p class="cita-vacio">Ya no quedan horas hoy. Elige otro día.</p>';
+  }
+  function resumen(){
+    var ok=est.serv&&est.dia&&est.hora,a=$('cita-enviar');
+    $('cita-resumen').textContent=ok?est.serv+' · '+DIAS[est.dia.getDay()]+' '+est.dia.getDate()+' de '+MESES[est.dia.getMonth()]+' a las '+est.hora:'Elige servicio, día y hora.';
+    a.setAttribute('aria-disabled',ok?'false':'true');
+    if(ok){var nom=$('cita-nombre').value.trim();
+      var txt='Hola, '+(nom?'soy '+nom+'. ':'')+'Me gustaría pedir cita en Parrón Estilistas:\n· Servicio: '+est.serv+'\n· Día: '+DIAS[est.dia.getDay()]+' '+est.dia.getDate()+' de '+MESES[est.dia.getMonth()]+'\n· Hora: '+est.hora+'\n¿Está disponible? Gracias.';
+      a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener'}
+    else{a.href='#reservar';a.removeAttribute('target')}
+  }
+  $('cita-nombre').addEventListener('input',resumen);
+  $('cita-enviar').addEventListener('click',function(){if(this.getAttribute('aria-disabled')!=='true'&&window.dataLayer)dataLayer.push({event:'cita_whatsapp',servicio:est.serv})});
+  pintaCal();
+})();
 </script>
 
 </body>
